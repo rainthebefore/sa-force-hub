@@ -948,6 +948,158 @@ input,button,select,textarea { font-family:inherit; }
 }
 @media (prefers-reduced-motion: reduce) {html{scroll-behavior:auto!important;}}
 
+
+/* Navigation alignment and discreet item dividers — December 2026 */
+.app-shell > .app-nav .app-nav-top .rail-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  box-sizing: border-box;
+}
+.app-shell > .app-nav .app-nav-top .rail-item > .rail-ico {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  align-self: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1;
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
+  font-weight: 600;
+  text-align: center;
+  vertical-align: middle;
+}
+.app-shell > .app-nav .app-nav-top .rail-item > span:nth-child(2) {
+  display: block;
+  min-width: 0;
+  align-self: center;
+  line-height: 1.35;
+}
+.app-shell > .app-nav .app-nav-top .rail-item > span:nth-child(2) small {
+  line-height: 1.35;
+}
+/* Fine separator aligned with text, not overlapping the icon or selected background */
+@media (min-width: 781px) {
+  .app-shell > .app-nav .app-nav-top .rail-item:not(:last-of-type)::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    left: 55px;
+    right: 10px;
+    bottom: -2px;
+    height: 1px;
+    background: rgba(215, 198, 175, .13);
+  }
+  .app-shell > .app-nav .app-nav-top .rail-item.selected::after,
+  .app-shell > .app-nav .app-nav-top .rail-item:has(+ .rail-item.selected)::after {
+    opacity: 0;
+  }
+}
+@media (max-width: 780px) {
+  .app-shell > .app-nav .app-nav-top .rail-item {
+    grid-template-columns: 25px minmax(0, 1fr);
+    column-gap: 7px;
+  }
+  .app-shell > .app-nav .app-nav-top .rail-item > .rail-ico {
+    width: 25px;
+    min-width: 25px;
+    height: 25px;
+    font-size: 17px;
+  }
+}
+
+
+/* Catalog alignment: increased left inset, top-aligned favorite control, centered star glyph and stable article badges. */
+.workspace-page .article {
+  grid-template-columns:44px minmax(0,1fr)!important;
+  column-gap:12px!important;
+  padding-left:34px!important;
+  align-items:start!important;
+}
+.workspace-page .article .fav-toggle {
+  grid-column:1!important;
+  grid-row:1!important;
+  justify-self:center!important;
+  align-self:start!important;
+  margin:10px 0 0!important;
+  width:40px!important;
+  min-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  font-size:18px!important;
+  line-height:1!important;
+  text-align:center!important;
+}
+.workspace-page .article .article-open {
+  grid-template-columns:116px minmax(0,1fr)!important;
+  column-gap:19px!important;
+  min-width:0!important;
+  align-items:start!important;
+}
+.workspace-page .article .article-open > .ref {
+  box-sizing:border-box;
+  width:max-content;
+  max-width:116px!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+  padding:7px 10px;
+  font-size:12px;
+  line-height:1.35;
+  align-self:start!important;
+  justify-self:start!important;
+}
+.workspace-page .article .article-open > span:last-child {
+  min-width:0!important;
+}
+@media (max-width:700px) {
+  .workspace-page .article {grid-template-columns:40px minmax(0,1fr)!important;column-gap:10px!important;padding-left:22px!important;}
+  .workspace-page .article .fav-toggle {width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;font-size:17px!important;}
+  .workspace-page .article .article-open {grid-template-columns:105px minmax(0,1fr)!important;column-gap:14px!important;}
+  .workspace-page .article .article-open > .ref {max-width:105px!important;font-size:10.5px!important;padding:6px 6px!important;}
+}
+@media (max-width:390px) {
+  .workspace-page .article {grid-template-columns:36px minmax(0,1fr)!important;column-gap:8px!important;padding-left:16px!important;}
+  .workspace-page .article .fav-toggle {width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;font-size:16px!important;}
+  .workspace-page .article .article-open {grid-template-columns:99px minmax(0,1fr)!important;column-gap:10px!important;}
+  .workspace-page .article .article-open > .ref {max-width:99px!important;font-size:10px!important;padding:6px 5px!important;}
+}
+
+/* Center the 40px favorite button against the shorter reference badge at the top of each article. */
+.workspace-page .article .fav-toggle .favorite-star {
+  display:block!important;
+  flex:0 0 19px!important;
+  width:19px!important;
+  height:19px!important;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.55;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+.workspace-page .article .fav-toggle.saved .favorite-star {fill:currentColor;}
+@media (max-width:780px) {
+  .workspace-page .article .fav-toggle {margin-top:9px!important;}
+}
+@media (max-width:520px) {
+  .workspace-page .article .fav-toggle {margin-top:8px!important;}
+}
+@media (min-width:701px) {
+  .workspace-page .article .fav-toggle {margin-top:10px!important;}
+}
 </style><link href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE0MmM0NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MTYyNCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Y5ZGVhNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q3YTY1ZCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTMyIDggNTEgMTZ2MTZjMCAxMy03LjcgMjEtMTkgMjZDMjAuNyA1MyAxMyA0NSAxMyAzMlYxNloiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNhKSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0ibTIwIDM3IDgtMTcgOCAxN20tMTMtNmgxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThlZWY1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTQyIDIzaC02bS0xIDEwaDdtLTctMTB2MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNhKSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjMgNDRoMTgiIHN0cm9rZT0iI2U5YzU4NCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" rel="icon" type="image/svg+xml"/><meta content="#1a1b1b" name="theme-color"/></head><body>
 <header class="header"><div class="wrap head">
 <a aria-label="SA FORCE HUB — на главную" class="logo" href="#top">
@@ -1151,7 +1303,7 @@ function sortBy(arr){return arr.sort((a,b)=>order.indexOf(a.law)-order.indexOf(b
 function toggleFav(key){favorites.has(key)?favorites.delete(key):favorites.add(key);try{localStorage.setItem('blaine_favorites_2026',JSON.stringify([...favorites]))}catch{}render();}
 function render(){const found=sortBy(DB.filter(qualifies));$('#count').textContent=`${found.length} из ${DB.length} карточек`;
  const visible=found.slice(0,visibleLimit);
- $('#articles').innerHTML=visible.length?visible.map(a=>`<div class="article" data-id="${esc(rid(a))}"><button type="button" class="iconbtn fav-toggle ${favorites.has(rid(a))?'saved':''}" data-fav="${esc(rid(a))}" title="${favorites.has(rid(a))?'Удалить из избранного':'Добавить в избранное'}" aria-label="${favorites.has(rid(a))?'Удалить из избранного':'Добавить в избранное'}">${favorites.has(rid(a))?'★':'☆'}</button><button type="button" class="article-open" data-open="${esc(rid(a))}" aria-label="Открыть ${esc(a.no)} ${esc(a.law)}: ${esc(a.title)}"><span class="ref ${a.law==='КоАП'?'koap':a.law==='УК'?'uk':a.law==='ПК'?'pk':a.law==='ДК'?'dk':a.law==='ТК'?'tk':a.law==='РЫБ'?'fish':a.law==='ОХОТА'?'hunt':'adv'}">${esc(a.no)} ${esc(a.law)}</span><span><span class="arttitle">${esc(a.title)}</span><span class="artdesc">${esc(a.summary)}</span>${a.sanction?`<span class="sanction">${esc(a.sanction)}</span>`:''}</span></button></div>`).join(''):'<div class="nothere">Ничего не найдено. Попробуй номер статьи или название нарушения.</div>';
+ $('#articles').innerHTML=visible.length?visible.map(a=>`<div class="article" data-id="${esc(rid(a))}"><button type="button" class="iconbtn fav-toggle ${favorites.has(rid(a))?'saved':''}" data-fav="${esc(rid(a))}" title="${favorites.has(rid(a))?'Удалить из избранного':'Добавить в избранное'}" aria-label="${favorites.has(rid(a))?'Удалить из избранного':'Добавить в избранное'}"><svg class="favorite-star" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="m12 2.8 2.87 5.84 6.44.94-4.66 4.54 1.1 6.42L12 17.51l-5.75 3.03 1.1-6.42-4.66-4.54 6.44-.94Z"/></svg></button><button type="button" class="article-open" data-open="${esc(rid(a))}" aria-label="Открыть ${esc(a.no)} ${esc(a.law)}: ${esc(a.title)}"><span class="ref ${a.law==='КоАП'?'koap':a.law==='УК'?'uk':a.law==='ПК'?'pk':a.law==='ДК'?'dk':a.law==='ТК'?'tk':a.law==='РЫБ'?'fish':a.law==='ОХОТА'?'hunt':'adv'}">${esc(a.no)} ${esc(a.law)}</span><span><span class="arttitle">${esc(a.title)}</span><span class="artdesc">${esc(a.summary)}</span>${a.sanction?`<span class="sanction">${esc(a.sanction)}</span>`:''}</span></button></div>`).join(''):'<div class="nothere">Ничего не найдено. Попробуй номер статьи или название нарушения.</div>';
  const more=$('#showMore');const remaining=found.length-visible.length;more.hidden=remaining<=0;more.textContent=remaining>0?'Показать ещё '+Math.min(PAGE_SIZE,remaining)+' статей · осталось '+remaining:'';
  $$('.chip[data-law]').forEach(el=>el.classList.toggle('active',el.dataset.law===state.law));$('#favs').classList.toggle('active',state.favs);$('#favcount').textContent=favorites.size;}
 function showTab(a,which){$$('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===which));const slot=$('#tabcontent');if(which==='brief'){slot.innerHTML=`<p>${esc(a.summary)}</p>${a.sanction?`<div class="callout"><b>Санкция / последствия:</b> ${esc(a.sanction)}</div>`:''}`;}
